@@ -1,0 +1,16 @@
+body { font-family: Arial, Helvetica, sans-serif; background: #f5f7fb; color: #222; }
+.container { max-width: 760px; margin: 28px auto; padding: 18px; background: #fff; border-radius: 8px; box-shadow: 0 2px 6px rgba(20,20,40,0.06); }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px }
+.btn { display:inline-block; padding:8px 12px; background:#3b82f6; color:#fff; text-decoration:none; border-radius:6px }
+.btn.danger { background:#ef4444 }
+.btn.muted { background:#ddd; color:#222 }
+.inline-form { display:inline-block; margin:0 0 0 8px }
+.flashes { list-style:none; padding:0; margin: 12px 0 }
+.flash { background:#fffae6; border:1px solid #f5d08a; padding:8px; border-radius:4px }
+.tasks { list-style:none; padding:0; margin-top:12px }
+.task-item { padding:12px; border-bottom:1px solid #eef2f7; display:flex; justify-content:space-between; align-items:center }
+.task-item .desc { display:block; color:#666; font-size:0.95em }
+.task-meta { color:#666; font-size:0.9em }
+.form label { display:block; margin:10px 0 }
+.form input { width:100%; padding:8px; border:1px solid #dde6f0; border-radius:4px }
+.empty { color:#666; padding:12px }

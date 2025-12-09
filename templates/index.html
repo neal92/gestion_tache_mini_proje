@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Liste des tâches</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Liste des tâches</h1>
+        <nav><a class="btn" href="/ajouter">Ajouter une tâche</a></nav>
+      </header>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <ul class="flashes">
+            {% for msg in messages %}
+              <li class="flash">{{ msg }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+
+      <ul class="tasks">
+        {% for t in taches %}
+          <li class="task-item">
+            <div class="task-main">
+              <strong>{{ t.titre }}</strong>
+              <span class="desc">{{ t.description }}</span>
+            </div>
+            <div class="task-meta">
+              {{ t.status }}
+              • <a href="/modifier/{{ t.id }}">Modifier</a>
+              <!-- Formulaire de suppression : envoie un POST vers /supprimer/<id> -->
+              <form method="post" action="/supprimer/{{ t.id }}" class="inline-form" onsubmit="return confirm('Voulez-vous vraiment supprimer cette tâche ?');">
+                <button type="submit" class="btn danger">Supprimer</button>
+              </form>
+            </div>
+          </li>
+        {% else %}
+          <li class="empty">Aucune tâche</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </body>
+</html>
